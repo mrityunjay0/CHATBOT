@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Chatbot Platform</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; max-width: 1100px; }
+        .row { display: flex; gap: 16px; flex-wrap: wrap; }
+        .card { border: 1px solid #ddd; padding: 12px; border-radius: 10px; min-width: 300px; flex: 1; }
+        input, textarea, button, select { width: 100%; padding: 8px; margin: 6px 0; }
+        textarea { min-height: 80px; }
+        button { cursor: pointer; }
+        .ok { color: green; }
+        .err { color: #b00020; }
+        .muted { color: #666; font-size: 12px; }
+        pre { background: #f6f6f6; padding: 10px; border-radius: 10px; overflow: auto; }
+        .chatbox { height: 260px; overflow: auto; border: 1px solid #eee; padding: 10px; border-radius: 10px; background: #fafafa; }
+        .msg { margin: 6px 0; }
+        .msg b { display: inline-block; width: 85px; }
+    </style>
+</head>
+<body>
+<h2>Chatbot Platform (Web UI)</h2>
+<div class="muted">Token is stored in localStorage. Backend is same origin.</div>
+<div id="status" class="muted"></div>
+
+<div class="row">
+    <div class="card">
+        <h3>Register</h3>
+        <input id="regEmail" type="email" placeholder="Email" />
+        <input id="regPass" type="password" placeholder="Password (min 6)" />
+        <button id="regBtn">Register</button>
+        <div id="regOut"></div>
+    </div>
+
+    <div class="card">
+        <h3>Login</h3>
+        <input id="loginEmail" type="email" placeholder="Email" />
+        <input id="loginPass" type="password" placeholder="Password" />
+        <button id="loginBtn">Login</button>
+        <button id="logoutBtn">Logout</button>
+        <div id="loginOut"></div>
+    </div>
+
+    <div class="card">
+        <h3>Projects</h3>
+        <input id="projectName" placeholder="New project name" />
+        <button id="createProjBtn" type="button">Create Project</button>
+        <button id="refreshProjBtn">Refresh Projects</button>
+
+        <select id="projectSelect">
+            <option value="">-- select project --</option>
+        </select>
+
+        <div id="projOut"></div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="card">
+        <h3>Prompts (Selected Project)</h3>
+        <input id="promptName" placeholder="Prompt name" />
+        <textarea id="promptContent" placeholder="Prompt content (system instruction)"></textarea>
+        <button id="createPromptBtn">Create Prompt</button>
+        <button id="refreshPromptBtn">Refresh Prompts</button>
+        <div id="promptOut"></div>
+        <pre id="promptList"></pre>
+    </div>
+
+    <div class="card">
+        <h3>Chat (Selected Project)</h3>
+        <div class="chatbox" id="chatBox"></div>
+        <textarea id="chatMsg" placeholder="Type message..."></textarea>
+        <button id="sendBtn">Send</button>
+        <div id="chatOut"></div>
+
+        <hr/>
+        <h4>History</h4>
+        <button id="loadHistBtn">Load History</button>
+        <button id="clearHistBtn">Clear History</button>
+        <div id="histOut"></div>
+    </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
